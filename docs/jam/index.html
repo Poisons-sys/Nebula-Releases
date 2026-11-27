@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Invitación a una Jam · Nebula</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font:
+          1rem/1.5 system-ui,
+          sans-serif;
+        background: #12111d;
+        color: #f8f6ff;
+      }
+      body {
+        display: grid;
+        min-height: 100svh;
+        box-sizing: border-box;
+        place-items: center;
+        margin: 0;
+        padding: 2rem 1rem;
+        background: radial-gradient(ellipse at 50% 0%, #30244c, transparent 65%);
+      }
+      main {
+        width: min(100%, 28rem);
+        text-align: center;
+      }
+      h1 {
+        margin: 0 0 1.5rem;
+        font-size: clamp(1.8rem, 7vw, 2.6rem);
+        line-height: 1.15;
+      }
+      a {
+        color: #d2befd;
+        text-underline-offset: 0.2em;
+      }
+      .open {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 1.5rem;
+        border-radius: 999px;
+        background: #d2befd;
+        color: #1c1230;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      a:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 5px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Invitación a una Jam</h1>
+      <a id="open" class="open" hidden>Abrir Nebula</a>
+      <p id="invalid" hidden>El enlace de invitación está incompleto.</p>
+      <noscript><p>Activa JavaScript para abrir la invitación.</p></noscript>
+      <p>
+        <a href="https://github.com/Poisons-sys/Nebula-Releases/releases/latest"
+          >Descargar Nebula</a
+        >
+      </p>
+    </main>
+    <script>
+      const open = document.getElementById('open');
+      const invalid = document.getElementById('invalid');
+
+      function showInvitation() {
+        const code = location.hash.slice(1);
+        const valid = code.length === 12 && /^[0-9a-f]{12}$/i.test(code);
+        if (valid) open.href = `nebulamusic://jam/${code.toLowerCase()}`;
+        else open.removeAttribute('href');
+        open.hidden = !valid;
+        invalid.hidden = valid;
+      }
+
+      showInvitation();
+      window.addEventListener('hashchange', showInvitation);
+    </script>
+  </body>
+</html>
